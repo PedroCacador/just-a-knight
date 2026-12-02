@@ -1,5 +1,6 @@
 extends CharacterBody2D
 @onready var animationCharacter: AnimatedSprite2D = $AnimatedSprite2D ## Variável de animação do personagem
+@onready var sprite_offset_x: float = animationCharacter.position.x
 
 const SPEED = 200.0 ## Velocidade de andar
 const JUMP_VELOCITY = -400.0 ## Velocidade de pulo
@@ -25,8 +26,14 @@ func _physics_process(delta: float) -> void:
 	
 	if direction > 0:
 		animationCharacter.flip_h = false
+		animationCharacter.position.x = sprite_offset_x
 	elif direction < 0:
-		animationCharacter.flip_h = true 
-		
+		animationCharacter.flip_h = true
+		animationCharacter.position.x = -sprite_offset_x
+
+	if direction != 0:
+		animationCharacter.play("walk")
+	else:
+		animationCharacter.play("idle")
 
 	move_and_slide()

@@ -166,11 +166,11 @@ position = Vector2(31, 21)
 script = ExtResource("1_4gu1h")
 
 [node name="ColisãoCorpo" type="CollisionShape2D" parent="." unique_id=143524020]
-position = Vector2(1, 5)
+position = Vector2(0, 5)
 shape = SubResource("CapsuleShape2D_3xd07")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2089737926]
-position = Vector2(6, 4)
+position = Vector2(5, 4)
 sprite_frames = SubResource("SpriteFrames_3xd07")
 animation = &"idle"
 autoplay = "idle"
