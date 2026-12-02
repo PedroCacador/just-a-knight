@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cup1d76derxak"]
+
+[ext_resource type="PackedScene" uid="uid://bpu86oree4ntu" path="res://entities/knight.tscn" id="1_5kiuu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3xd07"]
+size = Vector2(475, 110)
+
+[node name="Mapa" type="Node2D" unique_id=182427028]
+
+[node name="Knight" parent="." unique_id=219783845 instance=ExtResource("1_5kiuu")]
+position = Vector2(18, 9)
+
+[node name="Chão" type="StaticBody2D" parent="." unique_id=309274539]
+position = Vector2(135, 130)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chão" unique_id=1477730886]
+position = Vector2(-1, -1)
+shape = SubResource("RectangleShape2D_3xd07")
+debug_color = Color(0.8449474, 0.19242206, 0.8003142, 0.41960785)
