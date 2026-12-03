@@ -4,6 +4,7 @@ extends CharacterBody2D
 
 const SPEED = 200.0 ## Velocidade de andar
 const JUMP_VELOCITY = -400.0 ## Velocidade de pulo
+var is_rolling: bool = false ## "Estou rolando? Não!"
 
 
 func _physics_process(delta: float) -> void:
@@ -12,12 +13,18 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 
 	# Handle jump.
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
+		
+	#adiciona rolar
+	if Input.is_action_just_pressed("roll") and is_on_floor() and not is_rolling:
+		is_rolling = true
+		animationCharacter.play("roll")
+		await animationCharacter.animation_finished
+		is_rolling = false
 
 	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("ui_left", "ui_right")
+	var direction := Input.get_axis("move_left", "move_right")
 	if direction:
 		velocity.x = direction * SPEED
 	else:
@@ -30,10 +37,12 @@ func _physics_process(delta: float) -> void:
 	elif direction < 0:
 		animationCharacter.flip_h = true
 		animationCharacter.position.x = -sprite_offset_x
-
-	if direction != 0:
-		animationCharacter.play("walk")
-	else:
-		animationCharacter.play("idle")
-
+	
+	if not is_rolling:
+		if not is_on_floor():
+			animationCharacter.play("jump")
+		elif direction != 0:
+			animationCharacter.play("walk")
+		else:
+			animationCharacter.play("idle")
 	move_and_slide()
