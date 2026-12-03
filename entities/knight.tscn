@@ -162,7 +162,6 @@ animations = [{
 }]
 
 [node name="Knight" type="CharacterBody2D" unique_id=219783845]
-position = Vector2(31, 21)
 script = ExtResource("1_4gu1h")
 
 [node name="ColisãoCorpo" type="CollisionShape2D" parent="." unique_id=143524020]
