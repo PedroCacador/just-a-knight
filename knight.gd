@@ -5,6 +5,7 @@ extends CharacterBody2D
 const SPEED = 200.0 ## Velocidade de andar
 const JUMP_VELOCITY = -400.0 ## Velocidade de pulo
 var is_rolling: bool = false ## "Estou rolando? Não!"
+var is_attacking: bool = false 
 
 
 func _physics_process(delta: float) -> void:
@@ -22,12 +23,20 @@ func _physics_process(delta: float) -> void:
 		animationCharacter.play("roll")
 		await animationCharacter.animation_finished
 		is_rolling = false
+		
+	if Input.is_action_just_pressed("attack") and not is_attacking and not is_rolling:
+		is_attacking = true
+		animationCharacter.play("attack")
+		await animationCharacter.animation_finished
+		is_attacking = false
 
 	# Get the input direction and handle the movement/deceleration.
 	var direction := Input.get_axis("move_left", "move_right")
-	if direction:
+	if is_attacking:
+		velocity.x = 0
+	elif direction:
 		velocity.x = direction * SPEED
-	else:
+	else: 
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		
 	
@@ -38,7 +47,7 @@ func _physics_process(delta: float) -> void:
 		animationCharacter.flip_h = true
 		animationCharacter.position.x = -sprite_offset_x
 	
-	if not is_rolling:
+	if not is_rolling and not is_attacking:
 		if not is_on_floor():
 			animationCharacter.play("jump")
 		elif direction != 0:
