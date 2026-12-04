@@ -322,7 +322,7 @@ shape = SubResource("CapsuleShape2D_3xd07")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2089737926]
 position = Vector2(5, 4)
 sprite_frames = SubResource("SpriteFrames_3xd07")
-animation = &"attack"
+animation = &"roll"
 autoplay = "idle"
-frame = 3
-frame_progress = 0.35247225
+frame = 11
+frame_progress = 1.0
