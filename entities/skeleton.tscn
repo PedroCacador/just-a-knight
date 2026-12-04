@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://dn2il1j1aeddj"]
 
-[ext_resource type="Texture2D" path="res://sprites/skeleton/Skeleton Attack.png" id="1_6hr2a"]
+[ext_resource type="Texture2D" uid="uid://cinkwserm672x" path="res://sprites/skeleton/Skeleton Attack.png" id="1_6hr2a"]
 [ext_resource type="Script" uid="uid://c8crk7k3le1qy" path="res://scripts/skeleton.gd" id="1_j31jw"]
-[ext_resource type="Texture2D" path="res://sprites/skeleton/Skeleton Dead.png" id="2_j31jw"]
-[ext_resource type="Texture2D" path="res://sprites/skeleton/Skeleton Hit.png" id="3_tx6xw"]
-[ext_resource type="Texture2D" path="res://sprites/skeleton/Skeleton Idle.png" id="4_mssj4"]
-[ext_resource type="Texture2D" path="res://sprites/skeleton/Skeleton Walk.png" id="5_3kifd"]
+[ext_resource type="Texture2D" uid="uid://bs5c0exl02dv4" path="res://sprites/skeleton/Skeleton Dead.png" id="2_j31jw"]
+[ext_resource type="Texture2D" uid="uid://diolu1irxshat" path="res://sprites/skeleton/Skeleton Hit.png" id="3_tx6xw"]
+[ext_resource type="Texture2D" uid="uid://b7ea4agf6g0aj" path="res://sprites/skeleton/Skeleton Idle.png" id="4_mssj4"]
+[ext_resource type="Texture2D" uid="uid://8nyli8n085gu" path="res://sprites/skeleton/Skeleton Walk.png" id="5_3kifd"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xsvvn"]
 atlas = ExtResource("1_6hr2a")
@@ -504,8 +504,8 @@ script = ExtResource("1_j31jw")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=720577431]
 position = Vector2(4, 0)
 sprite_frames = SubResource("SpriteFrames_3xd07")
-animation = &"idle"
-frame_progress = 0.66922307
+animation = &"attack"
+frame_progress = 0.27276823
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1367101738]
 position = Vector2(0, 4)
