@@ -5,7 +5,10 @@
 [ext_resource type="Texture2D" uid="uid://dkb7t11cqil16" path="res://sprites/knight/_Idle.png" id="2_wmydh"]
 [ext_resource type="Texture2D" uid="uid://35xnvmw8buuf" path="res://sprites/knight/_Run.png" id="3_gk8bk"]
 [ext_resource type="Texture2D" uid="uid://bhvfx3k775uus" path="res://sprites/knight/_Jump.png" id="3_jn7en"]
+[ext_resource type="Texture2D" uid="uid://dv8wj5sesurx8" path="res://sprites/knight/_Attack2.png" id="3_oo3l6"]
 [ext_resource type="Texture2D" uid="uid://bk6wxn7i7mmtm" path="res://sprites/knight/_Roll.png" id="4_80syu"]
+[ext_resource type="Texture2D" uid="uid://up265y6w5ufp" path="res://sprites/knight/_Fall.png" id="4_u7a6i"]
+[ext_resource type="Texture2D" uid="uid://0if4splawlwc" path="res://sprites/knight/_JumpFallInbetween.png" id="7_406ae"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3xd07"]
 radius = 12.0
@@ -26,6 +29,42 @@ region = Rect2(240, 40, 120, 40)
 [sub_resource type="AtlasTexture" id="AtlasTexture_rk2jv"]
 atlas = ExtResource("2_up45c")
 region = Rect2(360, 40, 120, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_swao2"]
+atlas = ExtResource("3_oo3l6")
+region = Rect2(0, 40, 120, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xocjp"]
+atlas = ExtResource("3_oo3l6")
+region = Rect2(120, 40, 120, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vfflx"]
+atlas = ExtResource("3_oo3l6")
+region = Rect2(240, 40, 120, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dv401"]
+atlas = ExtResource("3_oo3l6")
+region = Rect2(360, 40, 120, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5vmjv"]
+atlas = ExtResource("3_oo3l6")
+region = Rect2(480, 40, 120, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1lm76"]
+atlas = ExtResource("3_oo3l6")
+region = Rect2(600, 40, 120, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_piuyn"]
+atlas = ExtResource("4_u7a6i")
+region = Rect2(0, 40, 120, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j5xbp"]
+atlas = ExtResource("4_u7a6i")
+region = Rect2(120, 40, 120, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cxsto"]
+atlas = ExtResource("4_u7a6i")
+region = Rect2(240, 40, 120, 40)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jn7en"]
 atlas = ExtResource("2_wmydh")
@@ -78,6 +117,14 @@ region = Rect2(160, 40, 40, 40)
 [sub_resource type="AtlasTexture" id="AtlasTexture_c4k2d"]
 atlas = ExtResource("3_jn7en")
 region = Rect2(280, 40, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t0al5"]
+atlas = ExtResource("7_406ae")
+region = Rect2(0, 40, 120, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oi844"]
+atlas = ExtResource("7_406ae")
+region = Rect2(120, 40, 120, 40)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l5rug"]
 atlas = ExtResource("4_80syu")
@@ -184,7 +231,44 @@ animations = [{
 }],
 "loop": 0,
 "name": &"attack",
-"speed": 6.0
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_swao2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xocjp")
+}, {
+"duration": 0.81,
+"texture": SubResource("AtlasTexture_vfflx")
+}, {
+"duration": 0.81,
+"texture": SubResource("AtlasTexture_dv401")
+}, {
+"duration": 0.81,
+"texture": SubResource("AtlasTexture_5vmjv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1lm76")
+}],
+"loop": 0,
+"name": &"attack_2",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_piuyn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j5xbp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cxsto")
+}],
+"loop": 1,
+"name": &"fall",
+"speed": 7.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -233,6 +317,17 @@ animations = [{
 }],
 "loop": 1,
 "name": &"jump",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t0al5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oi844")
+}],
+"loop": 1,
+"name": &"jump_fall",
 "speed": 5.0
 }, {
 "frames": [{
@@ -322,7 +417,9 @@ shape = SubResource("CapsuleShape2D_3xd07")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2089737926]
 position = Vector2(5, 4)
 sprite_frames = SubResource("SpriteFrames_3xd07")
-animation = &"roll"
+animation = &"jump_fall"
 autoplay = "idle"
-frame = 11
-frame_progress = 1.0
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=915192179]
+offset = Vector2(0, -20)
+process_callback = 0

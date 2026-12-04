@@ -49,7 +49,12 @@ func _physics_process(delta: float) -> void:
 	
 	if not is_rolling and not is_attacking:
 		if not is_on_floor():
-			animationCharacter.play("jump")
+			if velocity.y < -120.0:
+				animationCharacter.play("jump")
+			elif velocity.y <= 120.0:
+				animationCharacter.play("jump_fall")
+			else:
+				animationCharacter.play("fall")
 		elif direction != 0:
 			animationCharacter.play("walk")
 		else:
