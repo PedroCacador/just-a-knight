@@ -229,7 +229,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_rk2jv")
 }],
-"loop": 0,
+"loop": 1,
 "name": &"attack",
 "speed": 8.0
 }, {
@@ -252,7 +252,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1lm76")
 }],
-"loop": 0,
+"loop": 1,
 "name": &"attack_2",
 "speed": 8.0
 }, {
@@ -367,9 +367,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_abcf0")
 }],
-"loop": 0,
+"loop": 1,
 "name": &"roll",
-"speed": 26.0
+"speed": 17.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -404,7 +404,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"walk",
-"speed": 13.0
+"speed": 12.0
 }]
 
 [node name="Knight" type="CharacterBody2D" unique_id=219783845]
@@ -417,8 +417,9 @@ shape = SubResource("CapsuleShape2D_3xd07")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2089737926]
 position = Vector2(5, 4)
 sprite_frames = SubResource("SpriteFrames_3xd07")
-animation = &"jump_fall"
+animation = &"walk"
 autoplay = "idle"
+frame_progress = 0.98233205
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=915192179]
 offset = Vector2(0, -20)

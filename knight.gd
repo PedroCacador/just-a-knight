@@ -5,7 +5,11 @@ extends CharacterBody2D
 const SPEED = 200.0 ## Velocidade de andar
 const JUMP_VELOCITY = -400.0 ## Velocidade de pulo
 var is_rolling: bool = false ## "Estou rolando? Não!"
-var is_attacking: bool = false 
+var is_attacking: bool = false
+
+
+func _ready() -> void:
+	add_to_group("player")
 
 
 func _physics_process(delta: float) -> void:

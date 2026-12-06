@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cup1d76derxak"]
 
 [ext_resource type="PackedScene" uid="uid://bpu86oree4ntu" path="res://entities/knight.tscn" id="1_5kiuu"]
+[ext_resource type="PackedScene" uid="uid://dn2il1j1aeddj" path="res://entities/skeleton.tscn" id="2_dbls1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3xd07"]
 size = Vector2(475, 110)
@@ -17,3 +18,6 @@ position = Vector2(142, 233)
 position = Vector2(1, -8)
 shape = SubResource("RectangleShape2D_3xd07")
 debug_color = Color(0.8449474, 0.19242206, 0.8003142, 0.41960785)
+
+[node name="Skeleton" parent="." unique_id=1351681239 instance=ExtResource("2_dbls1")]
+position = Vector2(258, 126)
