@@ -229,7 +229,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_rk2jv")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack",
 "speed": 8.0
 }, {
@@ -252,7 +252,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1lm76")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack_2",
 "speed": 8.0
 }, {
@@ -367,7 +367,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_abcf0")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"roll",
 "speed": 17.0
 }, {
@@ -408,6 +408,8 @@ animations = [{
 }]
 
 [node name="Knight" type="CharacterBody2D" unique_id=219783845]
+collision_layer = 2
+collision_mask = 5
 script = ExtResource("1_4gu1h")
 
 [node name="ColisãoCorpo" type="CollisionShape2D" parent="." unique_id=143524020]
