@@ -2,17 +2,62 @@
 
 [ext_resource type="PackedScene" uid="uid://bpu86oree4ntu" path="res://entities/knight.tscn" id="1_5kiuu"]
 [ext_resource type="PackedScene" uid="uid://dn2il1j1aeddj" path="res://entities/skeleton.tscn" id="2_dbls1"]
+[ext_resource type="PackedScene" path="res://scene/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scene/death_screen.tscn" id="4_death"]
+[ext_resource type="Texture2D" uid="uid://ctxgj5fnvn067" path="res://sprites/map/background1.png" id="5_bg1"]
+[ext_resource type="Texture2D" uid="uid://c6c8ltwfvhyir" path="res://sprites/map/background3.png" id="6_bg3"]
+[ext_resource type="Texture2D" uid="uid://bd21yfjx3syer" path="res://sprites/map/background4a.png" id="7_bg4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3xd07"]
 size = Vector2(475, 110)
 
 [node name="Mapa" type="Node2D" unique_id=182427028]
 
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+layer = -10
+
+[node name="CamadaFundo" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.1, 0.05)
+motion_mirroring = Vector2(480, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/CamadaFundo"]
+position = Vector2(0, -40)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_bg1")
+centered = false
+
+[node name="CamadaMeio" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.3, 0.1)
+motion_mirroring = Vector2(480, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/CamadaMeio"]
+position = Vector2(0, -40)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_bg3")
+centered = false
+
+[node name="CamadaFrente" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.55, 0.15)
+motion_mirroring = Vector2(480, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/CamadaFrente"]
+position = Vector2(0, -40)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_bg4")
+centered = false
+
 [node name="Knight" parent="." unique_id=219783845 instance=ExtResource("1_5kiuu")]
 position = Vector2(28, 23)
 
 [node name="Chão" type="StaticBody2D" parent="." unique_id=309274539]
 position = Vector2(142, 233)
+
+[node name="Visual" type="ColorRect" parent="Chão"]
+offset_left = -236.5
+offset_top = -63.0
+offset_right = 238.5
+offset_bottom = 47.0
+color = Color(0.11, 0.1, 0.13, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Chão" unique_id=1477730886]
 position = Vector2(1, -8)
@@ -21,3 +66,7 @@ debug_color = Color(0.8449474, 0.19242206, 0.8003142, 0.41960785)
 
 [node name="Skeleton" parent="." unique_id=1351681239 instance=ExtResource("2_dbls1")]
 position = Vector2(258, 126)
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="DeathScreen" parent="." instance=ExtResource("4_death")]

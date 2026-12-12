@@ -9,7 +9,7 @@ enum State {
 	DEATH,
 }
 
-@export var max_health: int = 3 ## Vida máxima do esqueleto
+@export var max_health: int = 5 ## Vida máxima do esqueleto (golpes para morrer)
 @export var patrol_speed: float = 35.0 ## Velocidade de patrulha
 @export var chase_speed: float = 70.0 ## Velocidade perseguindo o jogador
 @export var detection_range: float = 140.0 ## Distância para detectar o jogador
@@ -59,6 +59,9 @@ func _physics_process(delta: float) -> void:
 	if state == State.DEATH:
 		velocity.x = move_toward(velocity.x, 0.0, 200.0 * delta)
 		move_and_slide()
+		if is_on_floor() and not animated_sprite.is_playing():
+			body_collision.set_deferred("disabled", true)
+			set_physics_process(false)
 		return
 
 	if attack_cooldown_timer > 0.0:
@@ -160,11 +163,18 @@ func _enter_state(new_state: State) -> void:
 			has_hit_player = false
 			animated_sprite.play("attack")
 		State.HIT:
+			# Reinicia a animação mesmo se já estiver tomando dano (golpes seguidos).
+			animated_sprite.stop()
 			animated_sprite.play("hit")
 		State.DEATH:
 			velocity.x = 0.0
-			body_collision.set_deferred("disabled", true)
+			z_index = -1 # Mantém o corpo atrás do protagonista ao passar por cima
+			# Sai da layer de inimigos (o jogador passa por cima do corpo),
+			# mas continua colidindo com o chão até pousar completamente.
+			set_deferred("collision_layer", 0)
 			hitbox.set_deferred("monitoring", false)
+			hitbox_collision.set_deferred("disabled", true)
+			remove_from_group("enemies")
 			animated_sprite.play("death")
 
 
@@ -189,12 +199,25 @@ func take_damage(amount: int, knockback_dir: float = 0.0) -> void:
 		return
 
 	health -= amount
+	_flash()
+
+	# Vira para quem atacou.
+	if knockback_dir != 0.0:
+		_set_facing(-1 if knockback_dir > 0.0 else 1)
+
 	if health <= 0:
 		_enter_state(State.DEATH)
 	else:
 		velocity.x = knockback_dir * 80.0
 		velocity.y = -60.0
 		_enter_state(State.HIT)
+
+
+## Pisca em branco/vermelho rapidamente ao levar dano.
+func _flash() -> void:
+	animated_sprite.modulate = Color(1.0, 0.4, 0.4)
+	var tween := create_tween()
+	tween.tween_property(animated_sprite, "modulate", Color.WHITE, 0.2)
 
 
 func _on_frame_changed() -> void:
@@ -220,7 +243,10 @@ func _on_animation_finished() -> void:
 			else:
 				_enter_state(State.IDLE)
 		State.DEATH:
-			queue_free()
+			# Mantém o corpo no último frame da animação, sem colisão e sem física ativa.
+			if is_on_floor():
+				body_collision.set_deferred("disabled", true)
+				set_physics_process(false)
 
 
 func _on_hitbox_body_entered(body: Node2D) -> void:

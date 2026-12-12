@@ -470,7 +470,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"hit",
-"speed": 8.0
+"speed": 14.0
 }, {
 "frames": [{
 "duration": 1.0,

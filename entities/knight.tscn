@@ -9,10 +9,18 @@
 [ext_resource type="Texture2D" uid="uid://bk6wxn7i7mmtm" path="res://sprites/knight/_Roll.png" id="4_80syu"]
 [ext_resource type="Texture2D" uid="uid://up265y6w5ufp" path="res://sprites/knight/_Fall.png" id="4_u7a6i"]
 [ext_resource type="Texture2D" uid="uid://0if4splawlwc" path="res://sprites/knight/_JumpFallInbetween.png" id="7_406ae"]
+[ext_resource type="Texture2D" uid="uid://c63ru7uh1j2ef" path="res://sprites/knight/_Hit.png" id="8_hit"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3xd07"]
 radius = 12.0
 height = 40.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_atk"]
+size = Vector2(44, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hit0"]
+atlas = ExtResource("8_hit")
+region = Rect2(0, 40, 120, 40)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_saqd3"]
 atlas = ExtResource("2_up45c")
@@ -272,6 +280,14 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_hit0")
+}],
+"loop": 0,
+"name": &"hit",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_jn7en")
 }, {
 "duration": 1.0,
@@ -426,3 +442,13 @@ frame_progress = 0.98233205
 [node name="Camera2D" type="Camera2D" parent="." unique_id=915192179]
 offset = Vector2(0, -20)
 process_callback = 0
+
+[node name="AttackHitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox"]
+position = Vector2(30, 4)
+shape = SubResource("RectangleShape2D_atk")
+debug_color = Color(1, 0.55, 0, 0.42)
