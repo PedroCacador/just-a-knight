@@ -1,0 +1,289 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/menu/title_logo.png" id="2_bg"]
+[ext_resource type="Shader" path="res://assets/menu/golden_beam.gdshader" id="3_beam"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_beam"]
+shader = ExtResource("3_beam")
+shader_parameter/beam_color = Color(0.95, 0.74, 0.32, 0.6)
+
+[sub_resource type="SystemFont" id="SystemFont_serif"]
+font_names = PackedStringArray("Georgia", "Times New Roman", "Serif")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_btn"]
+
+[sub_resource type="Gradient" id="Gradient_ember"]
+offsets = PackedFloat32Array(0, 0.3, 0.8, 1)
+colors = PackedColorArray(1, 0.82, 0.38, 0, 1, 0.76, 0.32, 0.75, 0.9, 0.55, 0.18, 0.45, 0.8, 0.3, 0.1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_settings"]
+bg_color = Color(0.05, 0.055, 0.065, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.55, 0.44, 0.24, 0.85)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TitleLogo" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -110.0
+offset_top = 26.0
+offset_right = 110.0
+offset_bottom = 98.0
+grow_horizontal = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EmberParticles" type="CPUParticles2D" parent="."]
+visible = false
+position = Vector2(160, 175)
+amount = 42
+lifetime = 5.0
+preprocess = 2.0
+emission_shape = 3
+emission_rect_extents = Vector2(160, 12)
+direction = Vector2(0.15, -1)
+spread = 22.0
+gravity = Vector2(0, -3)
+initial_velocity_min = 6.0
+initial_velocity_max = 15.0
+scale_amount_min = 0.6
+scale_amount_max = 1.4
+color_ramp = SubResource("Gradient_ember")
+
+[node name="HighlightBeam" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_beam")
+layout_mode = 0
+offset_left = 72.0
+offset_top = 112.0
+offset_right = 248.0
+offset_bottom = 122.0
+mouse_filter = 2
+
+[node name="MenuAnchor" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 86.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuVBox" type="VBoxContainer" parent="MenuAnchor"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="TopDivider" type="ColorRect" parent="MenuAnchor/MenuVBox"]
+visible = false
+custom_minimum_size = Vector2(96, 1)
+layout_mode = 2
+size_flags_horizontal = 4
+color = Color(0.62, 0.51, 0.3, 0.7)
+
+[node name="ButtonsBox" type="VBoxContainer" parent="MenuAnchor/MenuVBox"]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="BtnContinue" type="Button" parent="MenuAnchor/MenuVBox/ButtonsBox"]
+custom_minimum_size = Vector2(96, 9)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.89, 0.68, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.74, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.74, 1)
+theme_override_fonts/font = SubResource("SystemFont_serif")
+theme_override_font_sizes/font_size = 6
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
+text = "CONTINUE"
+
+[node name="BtnNewGame" type="Button" parent="MenuAnchor/MenuVBox/ButtonsBox"]
+custom_minimum_size = Vector2(96, 9)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.67, 0.62, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.74, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.74, 1)
+theme_override_fonts/font = SubResource("SystemFont_serif")
+theme_override_font_sizes/font_size = 6
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
+text = "NEW GAME"
+
+[node name="BtnLoadGame" type="Button" parent="MenuAnchor/MenuVBox/ButtonsBox"]
+custom_minimum_size = Vector2(96, 9)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.67, 0.62, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.74, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.74, 1)
+theme_override_fonts/font = SubResource("SystemFont_serif")
+theme_override_font_sizes/font_size = 6
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
+text = "LOAD GAME"
+
+[node name="BtnSettings" type="Button" parent="MenuAnchor/MenuVBox/ButtonsBox"]
+custom_minimum_size = Vector2(96, 9)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.67, 0.62, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.74, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.74, 1)
+theme_override_fonts/font = SubResource("SystemFont_serif")
+theme_override_font_sizes/font_size = 6
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
+text = "SETTINGS"
+
+[node name="BtnQuit" type="Button" parent="MenuAnchor/MenuVBox/ButtonsBox"]
+custom_minimum_size = Vector2(96, 9)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.67, 0.62, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.74, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.74, 1)
+theme_override_fonts/font = SubResource("SystemFont_serif")
+theme_override_font_sizes/font_size = 6
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
+text = "QUIT"
+
+[node name="BottomDivider" type="ColorRect" parent="MenuAnchor/MenuVBox"]
+visible = false
+custom_minimum_size = Vector2(96, 1)
+layout_mode = 2
+size_flags_horizontal = 4
+color = Color(0.62, 0.51, 0.3, 0.7)
+
+[node name="VersionLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -36.0
+offset_top = -12.0
+offset_right = -6.0
+offset_bottom = -3.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.65, 0.62, 0.56, 0.8)
+theme_override_fonts/font = SubResource("SystemFont_serif")
+theme_override_font_sizes/font_size = 5
+text = "v1.0.0"
+horizontal_alignment = 2
+
+[node name="SettingsPanel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = -42.0
+offset_right = 75.0
+offset_bottom = 42.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_settings")
+
+[node name="Margin" type="MarginContainer" parent="SettingsPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="SettingsPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="SettingsPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.82, 0.54, 1)
+theme_override_fonts/font = SubResource("SystemFont_serif")
+theme_override_font_sizes/font_size = 7
+text = "SETTINGS"
+horizontal_alignment = 1
+
+[node name="VolumeRow" type="HBoxContainer" parent="SettingsPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SettingsPanel/Margin/VBox/VolumeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = SubResource("SystemFont_serif")
+theme_override_font_sizes/font_size = 5
+text = "VOLUME"
+
+[node name="VolumeSlider" type="HSlider" parent="SettingsPanel/Margin/VBox/VolumeRow"]
+custom_minimum_size = Vector2(60, 8)
+layout_mode = 2
+value = 100.0
+
+[node name="FullscreenRow" type="HBoxContainer" parent="SettingsPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SettingsPanel/Margin/VBox/FullscreenRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = SubResource("SystemFont_serif")
+theme_override_font_sizes/font_size = 5
+text = "FULLSCREEN"
+
+[node name="FullscreenCheck" type="CheckButton" parent="SettingsPanel/Margin/VBox/FullscreenRow"]
+layout_mode = 2
+
+[node name="BtnBack" type="Button" parent="SettingsPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.82, 0.54, 1)
+theme_override_fonts/font = SubResource("SystemFont_serif")
+theme_override_font_sizes/font_size = 6
+text = "BACK"
+
+[node name="FadeOverlay" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
