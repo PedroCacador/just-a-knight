@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dytjidoxmh11a"]
 
-[ext_resource type="Script" path="res://scripts/flying_eye.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://c12n3et0utwgc" path="res://scripts/flying_eye.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://hw26d03kcgpn" path="res://sprites/flying eye/Attack3.png" id="2_atk"]
 
 [sub_resource type="AtlasTexture" id="Atlas_f0"]
@@ -48,7 +48,7 @@ animations = [{
 "duration": 1.5,
 "texture": SubResource("Atlas_f5")
 }],
-"loop": false,
+"loop": 0,
 "name": &"attack",
 "speed": 10.0
 }, {
@@ -62,7 +62,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("Atlas_f1")
 }],
-"loop": false,
+"loop": 0,
 "name": &"death",
 "speed": 8.0
 }, {
@@ -73,7 +73,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("Atlas_f2")
 }],
-"loop": true,
+"loop": 1,
 "name": &"dive",
 "speed": 12.0
 }, {
@@ -90,7 +90,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("Atlas_f4")
 }],
-"loop": true,
+"loop": 1,
 "name": &"flight",
 "speed": 9.0
 }, {
@@ -98,7 +98,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("Atlas_f0")
 }],
-"loop": false,
+"loop": 0,
 "name": &"hit",
 "speed": 5.0
 }]
@@ -109,26 +109,26 @@ radius = 11.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_contact"]
 radius = 13.0
 
-[node name="FlyingEye" type="CharacterBody2D"]
+[node name="FlyingEye" type="CharacterBody2D" unique_id=720419751]
 collision_layer = 16
 motion_mode = 1
 script = ExtResource("1_script")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1582608728]
 position = Vector2(-4, -1)
 sprite_frames = SubResource("SpriteFrames_eye")
 animation = &"flight"
 autoplay = "flight"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1078986773]
 shape = SubResource("CircleShape2D_body")
 
-[node name="Hitbox" type="Area2D" parent="."]
+[node name="Hitbox" type="Area2D" parent="." unique_id=7928130]
 collision_layer = 0
 collision_mask = 2
-monitorable = false
 monitoring = false
+monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1616367219]
 shape = SubResource("CircleShape2D_contact")
 debug_color = Color(0.8, 0, 0.17, 0.42)

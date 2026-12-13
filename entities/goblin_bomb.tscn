@@ -1,0 +1,156 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/goblin_bomb.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bo7cwny2ahivh" path="res://sprites/goblin/Bomb_sprite.png" id="2_bomb"]
+
+[sub_resource type="AtlasTexture" id="Atlas_b0"]
+atlas = ExtResource("2_bomb")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_b1"]
+atlas = ExtResource("2_bomb")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_b2"]
+atlas = ExtResource("2_bomb")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_b3"]
+atlas = ExtResource("2_bomb")
+region = Rect2(300, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_b4"]
+atlas = ExtResource("2_bomb")
+region = Rect2(400, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_b9"]
+atlas = ExtResource("2_bomb")
+region = Rect2(900, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_b10"]
+atlas = ExtResource("2_bomb")
+region = Rect2(1000, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_b11"]
+atlas = ExtResource("2_bomb")
+region = Rect2(1100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_b12"]
+atlas = ExtResource("2_bomb")
+region = Rect2(1200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_b13"]
+atlas = ExtResource("2_bomb")
+region = Rect2(1300, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_b14"]
+atlas = ExtResource("2_bomb")
+region = Rect2(1400, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_b15"]
+atlas = ExtResource("2_bomb")
+region = Rect2(1500, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_b16"]
+atlas = ExtResource("2_bomb")
+region = Rect2(1600, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_b17"]
+atlas = ExtResource("2_bomb")
+region = Rect2(1700, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_b18"]
+atlas = ExtResource("2_bomb")
+region = Rect2(1800, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bomb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_b12")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_b13")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_b14")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_b15")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_b16")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_b17")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_b18")
+}],
+"loop": false,
+"name": &"explode",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_b0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_b1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_b2")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_b3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_b4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_b9")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_b10")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_b11")
+}],
+"loop": true,
+"name": &"fuse",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 5.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_blast"]
+radius = 26.0
+
+[node name="GoblinBomb" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-2, -2)
+sprite_frames = SubResource("SpriteFrames_bomb")
+animation = &"fly"
+autoplay = "fly"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="BlastArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BlastArea"]
+shape = SubResource("CircleShape2D_blast")
+debug_color = Color(1, 0.35, 0, 0.35)

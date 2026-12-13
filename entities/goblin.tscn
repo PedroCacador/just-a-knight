@@ -1,0 +1,151 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/goblin.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dejebwqfsjp8" path="res://sprites/goblin/Attack3.png" id="2_goblin"]
+
+[sub_resource type="AtlasTexture" id="Atlas_g0"]
+atlas = ExtResource("2_goblin")
+region = Rect2(0, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_g1"]
+atlas = ExtResource("2_goblin")
+region = Rect2(150, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_g2"]
+atlas = ExtResource("2_goblin")
+region = Rect2(300, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_g3"]
+atlas = ExtResource("2_goblin")
+region = Rect2(450, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_g5"]
+atlas = ExtResource("2_goblin")
+region = Rect2(750, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_g6"]
+atlas = ExtResource("2_goblin")
+region = Rect2(900, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_g7"]
+atlas = ExtResource("2_goblin")
+region = Rect2(1050, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_g8"]
+atlas = ExtResource("2_goblin")
+region = Rect2(1200, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_g9"]
+atlas = ExtResource("2_goblin")
+region = Rect2(1350, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_g10"]
+atlas = ExtResource("2_goblin")
+region = Rect2(1500, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_g11"]
+atlas = ExtResource("2_goblin")
+region = Rect2(1650, 0, 150, 150)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_goblin"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_g5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_g6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_g7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_g8")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_g9")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_g10")
+}, {
+"duration": 1.2,
+"texture": SubResource("Atlas_g11")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 11.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_g1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_g0")
+}],
+"loop": false,
+"name": &"death",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_g1")
+}],
+"loop": false,
+"name": &"hit",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_g0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_g1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_g2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_g3")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_g0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_g2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_g1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_g3")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_goblin"]
+radius = 9.0
+height = 36.0
+
+[node name="Goblin" type="CharacterBody2D"]
+collision_layer = 4
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(3, -7)
+sprite_frames = SubResource("SpriteFrames_goblin")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_goblin")
+
+[node name="FloorCheck" type="RayCast2D" parent="."]
+position = Vector2(12, 12)
+target_position = Vector2(0, 14)

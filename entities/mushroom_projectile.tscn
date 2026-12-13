@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/mushroom_projectile.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://ctw6jb4pvbvtn" path="res://sprites/mushroom/Projectile_sprite.png" id="2_spore"]
+
+[sub_resource type="AtlasTexture" id="Atlas_s0"]
+atlas = ExtResource("2_spore")
+region = Rect2(0, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="Atlas_s1"]
+atlas = ExtResource("2_spore")
+region = Rect2(50, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="Atlas_s2"]
+atlas = ExtResource("2_spore")
+region = Rect2(100, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="Atlas_s3"]
+atlas = ExtResource("2_spore")
+region = Rect2(150, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="Atlas_s4"]
+atlas = ExtResource("2_spore")
+region = Rect2(200, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="Atlas_s5"]
+atlas = ExtResource("2_spore")
+region = Rect2(250, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="Atlas_s6"]
+atlas = ExtResource("2_spore")
+region = Rect2(300, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="Atlas_s7"]
+atlas = ExtResource("2_spore")
+region = Rect2(350, 0, 50, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_spore"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_s4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_s5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_s6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_s7")
+}],
+"loop": false,
+"name": &"explode",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_s0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_s1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_s2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_s3")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_spore"]
+radius = 5.0
+
+[node name="MushroomProjectile" type="Area2D"]
+collision_layer = 0
+collision_mask = 3
+monitorable = false
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_spore")
+animation = &"fly"
+autoplay = "fly"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_spore")
