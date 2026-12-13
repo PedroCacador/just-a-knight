@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/eye_projectile.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://ce1ohmbn7884a" path="res://sprites/flying eye/projectile_sprite.png" id="2_proj"]
+
+[sub_resource type="AtlasTexture" id="Atlas_p0"]
+atlas = ExtResource("2_proj")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_p1"]
+atlas = ExtResource("2_proj")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_p2"]
+atlas = ExtResource("2_proj")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_p3"]
+atlas = ExtResource("2_proj")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_p4"]
+atlas = ExtResource("2_proj")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_p5"]
+atlas = ExtResource("2_proj")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_p6"]
+atlas = ExtResource("2_proj")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_p7"]
+atlas = ExtResource("2_proj")
+region = Rect2(336, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_proj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_p3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_p4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_p5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_p6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_p7")
+}],
+"loop": false,
+"name": &"explode",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_p0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_p1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_p2")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_proj"]
+radius = 5.0
+
+[node name="EyeProjectile" type="Area2D"]
+collision_layer = 0
+collision_mask = 3
+monitorable = false
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_proj")
+animation = &"fly"
+autoplay = "fly"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_proj")

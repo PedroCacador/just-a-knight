@@ -17,6 +17,7 @@ enum State {
 @export var attack_range: float = 32.0 ## Distância para iniciar o ataque
 @export var attack_damage: int = 1 ## Dano causado pelo ataque
 @export var attack_cooldown: float = 0.8 ## Tempo de espera entre ataques
+@export var stagger_cooldown: float = 6.0 ## Tempo imune a interrupção (hit) após sofrer um stagger
 @export var idle_duration: float = 1.5 ## Tempo parado entre patrulhas
 @export var patrol_duration: float = 2.5 ## Tempo andando na patrulha
 
@@ -31,6 +32,7 @@ var health: int = max_health
 var facing_direction: int = 1 ## 1 = direita, -1 = esquerda
 var state_timer: float = 0.0
 var attack_cooldown_timer: float = 0.0
+var stagger_cooldown_timer: float = 0.0
 var turn_cooldown_timer: float = 0.0
 var has_hit_player: bool = false
 var player: Node2D = null
@@ -66,6 +68,8 @@ func _physics_process(delta: float) -> void:
 
 	if attack_cooldown_timer > 0.0:
 		attack_cooldown_timer -= delta
+	if stagger_cooldown_timer > 0.0:
+		stagger_cooldown_timer -= delta
 	if turn_cooldown_timer > 0.0:
 		turn_cooldown_timer -= delta
 
@@ -201,16 +205,21 @@ func take_damage(amount: int, knockback_dir: float = 0.0) -> void:
 	health -= amount
 	_flash()
 
-	# Vira para quem atacou.
-	if knockback_dir != 0.0:
-		_set_facing(-1 if knockback_dir > 0.0 else 1)
-
 	if health <= 0:
 		_enter_state(State.DEATH)
-	else:
+		return
+
+	# Primeiro golpe interrompe (stagger) e ativa cooldown de resistência (hyper-armor).
+	# Golpes seguintes durante o cooldown causam dano, mas não interrompem o ataque/ação.
+	if stagger_cooldown_timer <= 0.0:
+		stagger_cooldown_timer = stagger_cooldown
+		if knockback_dir != 0.0:
+			_set_facing(-1 if knockback_dir > 0.0 else 1)
 		velocity.x = knockback_dir * 80.0
 		velocity.y = -60.0
 		_enter_state(State.HIT)
+	elif state != State.ATTACK and knockback_dir != 0.0:
+		_set_facing(-1 if knockback_dir > 0.0 else 1)
 
 
 ## Pisca em branco/vermelho rapidamente ao levar dano.

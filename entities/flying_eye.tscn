@@ -1,0 +1,134 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/flying_eye.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://hw26d03kcgpn" path="res://sprites/flying eye/Attack3.png" id="2_atk"]
+
+[sub_resource type="AtlasTexture" id="Atlas_f0"]
+atlas = ExtResource("2_atk")
+region = Rect2(0, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_f1"]
+atlas = ExtResource("2_atk")
+region = Rect2(150, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_f2"]
+atlas = ExtResource("2_atk")
+region = Rect2(300, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_f3"]
+atlas = ExtResource("2_atk")
+region = Rect2(450, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_f4"]
+atlas = ExtResource("2_atk")
+region = Rect2(600, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_f5"]
+atlas = ExtResource("2_atk")
+region = Rect2(750, 0, 150, 150)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eye"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_f0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_f1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_f2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_f3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_f4")
+}, {
+"duration": 1.5,
+"texture": SubResource("Atlas_f5")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_f3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_f0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_f1")
+}],
+"loop": false,
+"name": &"death",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_f1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_f2")
+}],
+"loop": true,
+"name": &"dive",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_f3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_f4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_f5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_f4")
+}],
+"loop": true,
+"name": &"flight",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_f0")
+}],
+"loop": false,
+"name": &"hit",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 11.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_contact"]
+radius = 13.0
+
+[node name="FlyingEye" type="CharacterBody2D"]
+collision_layer = 16
+motion_mode = 1
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-4, -1)
+sprite_frames = SubResource("SpriteFrames_eye")
+animation = &"flight"
+autoplay = "flight"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("CircleShape2D_contact")
+debug_color = Color(0.8, 0, 0.17, 0.42)

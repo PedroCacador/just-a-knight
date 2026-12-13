@@ -2,49 +2,153 @@
 
 [ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
-bg_color = Color(0.08, 0.08, 0.1, 0.85)
+[sub_resource type="StyleBoxFlat" id="Style_frame"]
+bg_color = Color(0.04, 0.035, 0.05, 0.92)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0, 0, 0, 1)
+border_color = Color(0.55, 0.44, 0.26, 1)
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 1
+shadow_offset = Vector2(1, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health"]
-bg_color = Color(0.78, 0.16, 0.18, 1)
+[sub_resource type="StyleBoxEmpty" id="Style_empty"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stamina"]
-bg_color = Color(0.25, 0.75, 0.3, 1)
+[sub_resource type="StyleBoxFlat" id="Style_health_fill"]
+bg_color = Color(0.62, 0.07, 0.09, 1)
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0.86, 0.22, 0.2, 1)
+
+[sub_resource type="StyleBoxFlat" id="Style_health_trail"]
+bg_color = Color(0.93, 0.78, 0.42, 1)
+
+[sub_resource type="StyleBoxFlat" id="Style_stamina_fill"]
+bg_color = Color(0.2, 0.55, 0.22, 1)
+border_width_top = 1
+border_color = Color(0.45, 0.8, 0.4, 1)
+
+[sub_resource type="StyleBoxFlat" id="Style_stamina_trail"]
+bg_color = Color(0.85, 0.85, 0.7, 0.75)
 
 [node name="HUD" type="CanvasLayer"]
 script = ExtResource("1_hud")
 
 [node name="Margin" type="MarginContainer" parent="."]
-offset_right = 90.0
-offset_bottom = 24.0
+offset_right = 100.0
+offset_bottom = 30.0
+mouse_filter = 2
 theme_override_constants/margin_left = 6
 theme_override_constants/margin_top = 6
 
 [node name="Bars" type="VBoxContainer" parent="Margin"]
 layout_mode = 2
-theme_override_constants/separation = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
 
-[node name="HealthBar" type="ProgressBar" parent="Margin/Bars"]
-custom_minimum_size = Vector2(70, 6)
+[node name="Health" type="Control" parent="Margin/Bars"]
+custom_minimum_size = Vector2(84, 8)
 layout_mode = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_bg")
-theme_override_styles/fill = SubResource("StyleBoxFlat_health")
+size_flags_horizontal = 0
+mouse_filter = 2
+
+[node name="Frame" type="Panel" parent="Margin/Bars/Health"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_frame")
+
+[node name="Trail" type="ProgressBar" parent="Margin/Bars/Health"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("Style_empty")
+theme_override_styles/fill = SubResource("Style_health_trail")
 max_value = 2.0
-step = 1.0
+step = 0.0
 value = 2.0
 show_percentage = false
 
-[node name="StaminaBar" type="ProgressBar" parent="Margin/Bars"]
-custom_minimum_size = Vector2(56, 4)
+[node name="Fill" type="ProgressBar" parent="Margin/Bars/Health"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("Style_empty")
+theme_override_styles/fill = SubResource("Style_health_fill")
+max_value = 2.0
+step = 0.0
+value = 2.0
+show_percentage = false
+
+[node name="Stamina" type="Control" parent="Margin/Bars"]
+custom_minimum_size = Vector2(64, 6)
 layout_mode = 2
 size_flags_horizontal = 0
-theme_override_styles/background = SubResource("StyleBoxFlat_bg")
-theme_override_styles/fill = SubResource("StyleBoxFlat_stamina")
+mouse_filter = 2
+
+[node name="Frame" type="Panel" parent="Margin/Bars/Stamina"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_frame")
+
+[node name="Trail" type="ProgressBar" parent="Margin/Bars/Stamina"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("Style_empty")
+theme_override_styles/fill = SubResource("Style_stamina_trail")
+step = 0.0
+value = 100.0
+show_percentage = false
+
+[node name="Fill" type="ProgressBar" parent="Margin/Bars/Stamina"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("Style_empty")
+theme_override_styles/fill = SubResource("Style_stamina_fill")
 step = 0.0
 value = 100.0
 show_percentage = false
