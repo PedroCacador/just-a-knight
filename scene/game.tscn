@@ -6,8 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://ctxgj5fnvn067" path="res://sprites/cave/background1.png" id="5_bg1"]
 [ext_resource type="Texture2D" uid="uid://c6c8ltwfvhyir" path="res://sprites/cave/background3.png" id="6_bg3"]
 [ext_resource type="Texture2D" uid="uid://bd21yfjx3syer" path="res://sprites/cave/background4a.png" id="7_bg4"]
-[ext_resource type="PackedScene" uid="uid://dn2il1j1aeddj" path="res://entities/skeleton.tscn" id="7_qpk70"]
-[ext_resource type="PackedScene" uid="uid://dytjidoxmh11a" path="res://entities/flying_eye.tscn" id="8_eye"]
 [ext_resource type="PackedScene" path="res://entities/goblin.tscn" id="9_goblin"]
 [ext_resource type="PackedScene" path="res://entities/mushroom.tscn" id="10_mushroom"]
 
@@ -71,14 +69,11 @@ debug_color = Color(0.8449474, 0.19242206, 0.8003142, 0.41960785)
 
 [node name="DeathScreen" parent="." unique_id=1514228278 instance=ExtResource("4_death")]
 
-[node name="Skeleton" parent="." unique_id=1351681239 instance=ExtResource("7_qpk70")]
-position = Vector2(334, 123)
+[node name="Mushroom" parent="." unique_id=1038093108 instance=ExtResource("10_mushroom")]
+position = Vector2(328, 145)
 
-[node name="FlyingEye" parent="." unique_id=720419751 instance=ExtResource("8_eye")]
-position = Vector2(332, 53)
+[node name="Goblin" parent="." unique_id=2085644855 instance=ExtResource("9_goblin")]
+position = Vector2(260, 144)
 
-[node name="Goblin" parent="." instance=ExtResource("9_goblin")]
-position = Vector2(200, 140)
-
-[node name="Mushroom" parent="." instance=ExtResource("10_mushroom")]
-position = Vector2(-45, 140)
+[node name="Goblin2" parent="." unique_id=745851413 instance=ExtResource("9_goblin")]
+position = Vector2(186, 141)

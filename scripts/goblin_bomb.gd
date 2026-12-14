@@ -69,6 +69,10 @@ func _explode() -> void:
 	velocity = Vector2.ZERO
 	animated_sprite.play("explode")
 
+	var player := get_tree().get_first_node_in_group("player")
+	if player and player.has_method("shake_camera") and global_position.distance_to(player.global_position) <= 180.0:
+		player.shake_camera(3.0, 0.18)
+
 	for body in blast_area.get_overlapping_bodies():
 		if not body.is_in_group("player"):
 			continue
